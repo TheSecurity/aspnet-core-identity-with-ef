@@ -177,14 +177,15 @@ namespace IdentityDemo.Api.Migrations
                 name: "UserProject",
                 columns: table => new
                 {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     UserId = table.Column<int>(type: "int", nullable: false),
                     ProjectId = table.Column<int>(type: "int", nullable: false),
-                    IsAdmin = table.Column<bool>(type: "bit", nullable: false),
-                    Id = table.Column<int>(type: "int", nullable: false)
+                    IsOwner = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_UserProject", x => new { x.UserId, x.ProjectId });
+                    table.PrimaryKey("PK_UserProject", x => x.Id);
                     table.ForeignKey(
                         name: "FK_UserProject_AspNetUsers_UserId",
                         column: x => x.UserId,
@@ -239,9 +240,20 @@ namespace IdentityDemo.Api.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Projects_Name",
+                table: "Projects",
+                column: "Name",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_UserProject_ProjectId",
                 table: "UserProject",
                 column: "ProjectId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_UserProject_UserId",
+                table: "UserProject",
+                column: "UserId");
         }
 
         /// <inheritdoc />

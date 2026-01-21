@@ -1,5 +1,6 @@
 using IdentityDemo.Api.Data;
 using IdentityDemo.Api.Data.Entities;
+using IdentityDemo.Api.Exceptions;
 using IdentityDemo.Api.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,15 +21,23 @@ public class ProjectService : IProjectService
     {
         var currentUserId = _currentUserContext.GetCurrentUserId()!.Value;
 
+        var isProjectNameUsed = await _context.Projects.AnyAsync(x =>
+            x.Members.Any(y => y.UserId == currentUserId && y.IsOwner) &&
+            x.Name.ToLower() == model.Name.ToLower());
+
+        if (isProjectNameUsed)
+            throw new DuplicateEntityException($"Project with name {model.Name} already exists.");
+
         var project = new Project
         {
             Name = model.Name,
             Description = model.Description,
-            Members = [
+            Members =
+            [
                 new UserProject
                 {
                     UserId = currentUserId,
-                    IsAdmin = true
+                    IsOwner = true
                 }
             ]
         };

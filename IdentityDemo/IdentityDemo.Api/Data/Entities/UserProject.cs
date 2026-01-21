@@ -6,5 +6,5 @@ public class UserProject : BaseEntity
     public virtual User User { get; set; } = null!;
     public int ProjectId { get; set; }
     public virtual Project Project { get; set; } = null!;
-    public bool IsAdmin { get; set; }
+    public bool IsOwner { get; set; }
 }

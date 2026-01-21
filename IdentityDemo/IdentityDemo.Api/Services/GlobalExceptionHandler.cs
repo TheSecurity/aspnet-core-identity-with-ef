@@ -1,3 +1,4 @@
+using IdentityDemo.Api.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,9 +19,10 @@ public class GlobalExceptionHandler : IExceptionHandler
         {
             Status = exception switch
             {
-                ArgumentException => StatusCodes.Status400BadRequest,
+                DuplicateEntityException => StatusCodes.Status409Conflict,
                 _ => StatusCodes.Status500InternalServerError
             },
+            Detail = exception.Message,
             Title = "An error occurred",
             Type = exception.GetType().Name
         };

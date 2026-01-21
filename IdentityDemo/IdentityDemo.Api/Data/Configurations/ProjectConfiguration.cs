@@ -12,7 +12,10 @@ public class ProjectConfiguration : IEntityTypeConfiguration<Project>
         builder.Property(p => p.Name)
             .IsRequired()
             .HasMaxLength(FieldLengths.Project.Name);
-            
+
+        builder.HasIndex(p => p.Name)
+            .IsUnique();
+
         builder.Property(p => p.Description)
             .HasMaxLength(FieldLengths.Project.Description);
 

@@ -8,7 +8,6 @@ public class UserProjectConfiguration : IEntityTypeConfiguration<UserProject>
 {
     public void Configure(EntityTypeBuilder<UserProject> builder)
     {
-        builder.HasKey(up => new { up.UserId, up.ProjectId });
         builder.HasOne(up => up.User)
                .WithMany(u => u.Projects)
                .HasForeignKey(up => up.UserId)
